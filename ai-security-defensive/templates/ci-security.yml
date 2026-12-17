@@ -1,0 +1,69 @@
+# Template CI Security.
+# BUKAN workflow yang di-push ke .github/workflows/.
+# Salin manual ke repo target sebagai .github/workflows/security.yml.
+# Alasan: token push repo ini hanya punya scope repo, tanpa scope workflow.
+
+name: security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1"
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  semgrep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install semgrep
+      - run: semgrep ci --config auto
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Pasang gitleaks
+        run: |
+          curl -sL -o gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          tar xzf gitleaks.tar.gz gitleaks
+      - run: ./gitleaks detect --source . -v
+
+  codeql:
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript, python
+      - uses: github/codeql-action/analyze@v3
+
+  audit-node:
+    runs-on: ubuntu-latest
+    if: hashFiles('package-lock.json') != ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm audit --audit-level=high
+
+# Catatan:
+# - Pin versi action, jangan pakai branch main dari action.
+# - Job semgrep dan gitleaks dipasang manual, bukan lewat action resmi mereka.
+#   Alasan: semgrep/semgrep-action sudah archived sejak 2024, dan
+#   gitleaks/gitleaks-action tidak mencantumkan lisensi di API GitHub.
+# - npm audit --audit-level=high gagal bila ada temuan high atau critical.
+# - Untuk Python, tambah job pip-audit: pip install pip-audit lalu pip-audit -r requirements.txt.

@@ -1,0 +1,17 @@
+id: lab-reflected-xss
+
+info:
+  name: Lab Reflected XSS Marker
+  author: bintangyudhis
+  severity: info
+  description: Cek penanda tercermin di respons lab lokal. Hanya untuk lab sendiri.
+  tags: xss,lab
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/search?q=XSSMARKER123"
+    matchers:
+      - type: word
+        words:
+          - "XSSMARKER123"

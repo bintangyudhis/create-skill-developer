@@ -1,0 +1,7 @@
+tugas: Hitung total penjualan kopi bulan ini
+sumber: data-penjualan.txt
+langkah:
+  1. baca berkas sumber
+  2. jumlahkan angka penjualan
+  3. verifikasi total dengan penjumlahan ulang
+  4. tulis laporan

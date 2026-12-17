@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Demo motion UI</title>
+<style>
+  body { font-family: sans-serif; color: #1E293B; margin: 32px; }
+  button { padding: 10px 18px; font-size: 15px; cursor: pointer; }
+  .card {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    max-width: 420px;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity 250ms ease-out, transform 250ms ease-out;
+  }
+  .card.tampil {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition-duration: 0.01ms;
+    }
+  }
+</style>
+</head>
+<body>
+<h1>Demo motion UI</h1>
+<p>Klik tombol. Kartu masuk dengan fade dan geser 12 piksel selama 250 milidetik, lalu berhenti. CSS murni, tanpa dependensi.</p>
+<button id="tombol" type="button">Tampilkan kartu</button>
+<div class="card" id="kartu">
+  <strong>Pesan baru</strong>
+  <p>Pesananmu sudah dikirim. Animasi ini hanya memakai opacity dan transform, supaya tidak memaksa browser menghitung ulang tata letak.</p>
+</div>
+<script>
+  var tombol = document.getElementById("tombol")
+  var kartu = document.getElementById("kartu")
+  tombol.addEventListener("click", function () {
+    kartu.classList.toggle("tampil")
+    tombol.textContent = kartu.classList.contains("tampil") ? "Sembunyikan kartu" : "Tampilkan kartu"
+  })
+</script>
+</body>
+</html>

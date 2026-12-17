@@ -1,0 +1,3 @@
+Laporan penjualan kopi
+Total: Rp145000
+Item: 3

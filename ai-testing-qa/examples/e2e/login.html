@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Demo Login Gaiden</title>
+</head>
+<body>
+<h1>Masuk</h1>
+<form id="form-login">
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" required>
+  <label for="sandi">Kata sandi</label>
+  <input id="sandi" name="sandi" type="password" required>
+  <button type="submit" data-testid="tombol-masuk">Masuk</button>
+</form>
+<p id="pesan" role="status"></p>
+<script>
+document.getElementById("form-login").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const email = document.getElementById("email").value;
+  const sandi = document.getElementById("sandi").value;
+  const pesan = document.getElementById("pesan");
+  if (email === "bintang@contoh.id" && sandi === "rahasia123") {
+    pesan.textContent = "Selamat datang, Bintang";
+  } else {
+    pesan.textContent = "Email atau kata sandi salah";
+  }
+});
+</script>
+</body>
+</html>

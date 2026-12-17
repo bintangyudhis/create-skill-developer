@@ -1,0 +1,31 @@
+tanggal,produk,kategori,jumlah,harga_satuan,toko
+2026-11-02,Kopi Arabika 250g,Minuman,12,45000,Gaiden Pusat
+2026-11-02,Teh Melati 100g,Minuman,8,18000,Gaiden Pusat
+2026-11-02,Mouse Wireless,Elektronik,5,129000,Gaiden Cabang
+2026-11-03,Kopi Arabika 250g,Minuman,7,45000,Gaiden Pusat
+2026-11-03,Keyboard Mekanik,Elektronik,3,349000,Gaiden Cabang
+2026-11-03,Teh Melati 100g,minuman,10,18000,Gaiden Pusat
+2026-11-04,Kopi Robusta 250g,Minuman,15,38000,Gaiden Cabang
+2026-11-04,Mouse Wireless,elektronik,4,129000,Gaiden Cabang
+2026-11-05,Teh Melati 100g,Minuman,,18000,Gaiden Pusat
+2026-11-05,Keyboard Mekanik,Elektronik,2,349000,Gaiden Pusat
+2026-11-05,Kopi Arabika 250g,Minuman,9,45000,Gaiden Cabang
+2026-11-06,Kopi Robusta 250g,Minuman,11,38000,Gaiden Pusat
+2026-11-06,Mouse Wireless,Elektronik,-2,129000,Gaiden Cabang
+2026-11-06,Teh Melati 100g,Minuman,6,18000,Gaiden Cabang
+2026-11-07,Kopi Arabika 250g,Minuman,14,45000,Gaiden Pusat
+2026-11-07,Keyboard Mekanik,Elektronik,1,349000,Gaiden Cabang
+2026-11-07,Kopi Arabika 250g,Minuman,14,45000,Gaiden Pusat
+2026-11-08,Teh Melati 100g,Minuman,9,18000,Gaiden Pusat
+2026-11-08,Kopi Robusta 250g,Minuman,13,38000,Gaiden Cabang
+2026-11-08,Mouse Wireless,Elektronik,6,129000,Gaiden Pusat
+2026-11-09,Kopi Arabika 250g,Minuman,10,45000,Gaiden Cabang
+2026-11-09,Keyboard Mekanik,Elektronik,2,,Gaiden Pusat
+2026-11-10,Teh Melati 100g,Minuman,12,18000,Gaiden Cabang
+2026-11-10,Kopi Robusta 250g,Minuman,8,38000,Gaiden Pusat
+2026-11-10,Mouse Wireless,Elektronik,3,129000,Gaiden Cabang
+2026-11-11,Kopi Arabika 250g,Minuman,16,45000,Gaiden Pusat
+2026-11-11,Teh Melati 100g,Minuman,7,18000,Gaiden Cabang
+2026-11-11,Keyboard Mekanik,Elektronik,4,349000,Gaiden Pusat
+2026-11-12,Kopi Robusta 250g,Minuman,9,38000,Gaiden Cabang
+2026-11-12,Mouse Wireless,Elektronik,5,129000,Gaiden Pusat

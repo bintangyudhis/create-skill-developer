@@ -1,0 +1,11 @@
+# Contoh Baik (untuk diuji skrip pemeriksa)
+
+Platform kami memangkas waktu rapat status tim dari 5 jam jadi 2 jam per minggu, diukur dari 12 tim yang memakai versi beta sejak Maret 2026.
+
+Produk kami menjawab dalam 120 ms, memakai enkripsi ujung ke ujung, dan bisa dipakai tanpa pelatihan.
+
+Tim produk menghentikan tier gratis karena biayanya 4 kali lipat dari pendapatan tier itu.
+
+Kecepatan timmu tergantung pada seberapa cepat perubahan bisa digabung ke main.
+
+Mulai dari data cache untuk halaman yang jarang berubah, lalu tambah router cache bila navigasi terasa lambat. Ukur dulu, jangan aktifkan semuanya sekaligus.

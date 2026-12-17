@@ -1,0 +1,1 @@
+{"description":"Aplikasi demo ai-devops tanpa dependensi","license":"MIT","main":"server.js","name":"demo-app","scripts":{"start":"node server.js"},"version":"1.0.0"}
